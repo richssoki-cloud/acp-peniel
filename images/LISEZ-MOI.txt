@@ -1,0 +1,10 @@
+Place ici tes photos (JPG). Tant qu'une image manque, le site affiche un fond bleu avec une croix.
+
+Noms attendus :
+  hero.jpg            fond de l'accueil
+  about-hero.jpg      fond des bandeaux de toutes les pages
+  histoire.jpg        page À propos
+  safari.jpg  mpozo.jpg  tsasa.jpg      paroisses
+  predication1.jpg à predication3.jpg   prédications
+  actu-une.jpg  actu1.jpg à actu6.jpg   actualités
+  gallery1.jpg à gallery8.jpg           galerie

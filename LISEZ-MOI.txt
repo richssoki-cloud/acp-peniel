@@ -1,0 +1,34 @@
+SITE DE L'ASSEMBLÉE CHRÉTIENNE PENIEL — MODE D'EMPLOI
+=====================================================
+
+1) METTRE EN LIGNE
+   Envoie tout le contenu du dossier sur un hébergement HTTPS (Netlify, GitHub Pages,
+   Cloudflare Pages ou ton hébergeur). HTTPS est nécessaire pour l'installation sur
+   téléphone et les notifications.
+
+2) ADMINISTRATION ET CONTENUS
+   Le nouveau tableau de bord admin.html utilise Supabase pour authentifier les administrateurs,
+   enregistrer les contenus dans une base centrale et téléverser les photos. Configure d'abord
+   js/supabase-config.js et exécute supabase/schema.sql (voir CONFIGURATION-SUPABASE.md).
+   Les visiteurs récupèrent automatiquement les contenus publiés depuis Supabase.
+
+3) HORAIRES ET COMPTE À REBOURS
+   Onglet « Cultes » de l'admin : un élément par culte et par paroisse (Safari, Mpozo, Tsasa).
+   Pour un nouveau culte : « Dupliquer » un élément, puis change paroisse, jour et heures.
+   Le compte à rebours propose les cultes cochés « compte à rebours » (les dimanches) et le
+   visiteur choisit sa paroisse. À l'heure : cloche + message + notification (page ouverte).
+
+4) BULLETIN
+   Dépose les PDF dans le dossier  bulletins/  puis indique  bulletins/nom.pdf  dans l'admin.
+
+5) DIRECT
+   Onglet « Direct » de l'admin : colle le lien YouTube ou Facebook. Le bandeau rouge
+   apparaît tout seul pendant l'heure du culte.
+
+6) PRÉDICATIONS (VIDÉOS)
+   Publie la vidéo sur YouTube (ou Facebook), copie le lien, puis dans l'admin :
+   Prédications > ＋ Ajouter > colle le lien. Pour un fichier à toi : envoie-le dans le
+   dossier videos/ et écris videos/nom.mp4 (ou .mp3).
+
+7) PHOTOS
+   Voir images/LISEZ-MOI.txt

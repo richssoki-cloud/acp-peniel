@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+
+    <title>Paroisses | Assemblée Chrétienne Peniel</title>
+    <meta name="description" content="Les trois paroisses de l'Assemblée Chrétienne Peniel : Safari, Mpozo et Tsasa, à Matadi.">
+    <meta name="theme-color" content="#071b35">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="ACP Peniel">
+    <link rel="manifest" href="manifest.webmanifest">
+    <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+    <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <!-- ================= HEADER ================= -->
+    <header class="header">
+
+        <a href="index.html" class="logo" aria-label="Accueil Assemblée Chrétienne Peniel">
+            <div class="logo-icon">✝</div>
+
+            <div class="logo-text">
+                <h1>Assemblée Chrétienne</h1>
+                <span>Peniel</span>
+            </div>
+        </a>
+
+        <nav class="navbar">
+            <a href="index.html">Accueil</a>
+            <a href="apropos.html">À propos</a>
+            <a href="paroisses.html" class="active">Paroisses</a>
+            <a href="ministeres.html">Ministères</a>
+            <a href="programmes.html">Programmes</a>
+            <a href="predications.html">Prédications</a>
+            <a href="actualites.html">Actualités</a>
+            <a href="contact.html">Contact</a>
+            <a href="direct.html" class="nav-live">🔴 Direct</a>
+            <div class="lang-switch" role="group" aria-label="Langue / Language">
+                <button type="button" data-lang-btn="fr" aria-pressed="true">FR</button>
+                <button type="button" data-lang-btn="en" aria-pressed="false">EN</button>
+            </div>
+        </nav>
+
+        <button class="menu-btn" id="menuBtn">
+            ☰
+        </button>
+
+    </header>
+
+    <main>
+
+    <!-- ================= PAGE HERO ================= -->
+    <section class="page-hero">
+        <div class="page-hero-content">
+            <span>NOS PAROISSES</span>
+            <h2>Trois paroisses,<br><strong>une même famille</strong></h2>
+            <p>Safari, Mpozo et Tsasa : trouvez la paroisse la plus proche de vous.</p>
+        </div>
+    </section>
+
+    <!-- ================= RÉSUMÉ ================= -->
+    <section class="parish-summary">
+        
+        <div class="section-title ">
+            <span>EN UN COUP D'ŒIL</span>
+            <h2>Nos paroisses</h2>
+        </div>
+
+        <div class="parish-table-wrapper">
+            <table class="parish-table">
+                <thead>
+                    <tr>
+                        <th>Paroisse</th>
+                        <th>Statut</th>
+                        <th>Lieu</th>
+                        <th>Cultes</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Safari</strong> <span class="central-tag">Centrale</span></td>
+                        <td>Paroisse centrale</td>
+                        <td><span data-p="safari.address">Safari, Matadi</span></td>
+                        <td><span data-p="safari.hours">Horaires à venir</span></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Mpozo</strong></td>
+                        <td>Paroisse</td>
+                        <td><span data-p="mpozo.address">Mpozo, Matadi</span></td>
+                        <td><span data-p="mpozo.hours">Horaires à venir</span></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Tsasa</strong></td>
+                        <td>Paroisse</td>
+                        <td><span data-p="tsasa.address">Tsasa, Matadi</span></td>
+                        <td><span data-p="tsasa.hours">Horaires à venir</span></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <!-- ================= SAFARI ================= -->
+    <section class="parish-detail" id="safari">
+        <div class="parish-detail-container">
+
+            <div class="parish-detail-image">
+                <img src="images/safari.jpg" alt="Paroisse Peniel Safari">
+                <span class="central-badge">Paroisse centrale</span>
+            </div>
+
+            <div class="parish-detail-content">
+                <span>PAROISSE CENTRALE</span>
+                <h2>Safari</h2>
+                <div class="gold-line"></div>
+                <p>Safari est la paroisse centrale de l'Assemblée Chrétienne Peniel. Elle est le cœur de la communauté et accueille les grands rassemblements.</p>
+
+                <div class="parish-info">
+                    <div>
+                        <strong>📍 Adresse</strong>
+                        <span data-p="safari.address">Safari, Matadi</span>
+                    </div>
+                    <div>
+                        <strong>🕘 Culte dominical</strong>
+                        <span data-p-sunday="safari">Horaire à venir</span>
+                    </div>
+                    <div>
+                        <strong>🗓 Programme de la semaine</strong>
+                        <span data-p-schedule="safari">Horaires à venir</span>
+                    </div>
+                    <div>
+                        <strong>👤 Responsable</strong>
+                        <span data-p="safari.leader">Information à venir</span>
+                    </div>
+                    <div>
+                        <strong>📞 Téléphone</strong>
+                        <span data-p="safari.phone">Numéro à venir</span>
+                    </div>
+                </div>
+
+                <a href="contact.html" class="btn btn-primary">Contacter cette paroisse</a>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ================= MPOZO ================= -->
+    <section class="parish-detail alternate" id="mpozo">
+        <div class="parish-detail-container">
+
+            <div class="parish-detail-image">
+                <img src="images/mpozo.jpg" alt="Paroisse Peniel Mpozo">
+            </div>
+
+            <div class="parish-detail-content">
+                <span>PAROISSE</span>
+                <h2>Mpozo</h2>
+                <div class="gold-line"></div>
+                <p>Mpozo est une communauté locale où l'on se retrouve pour prier, écouter la Parole et partager la vie fraternelle.</p>
+
+                <div class="parish-info">
+                    <div>
+                        <strong>📍 Adresse</strong>
+                        <span data-p="mpozo.address">Mpozo, Matadi</span>
+                    </div>
+                    <div>
+                        <strong>🕘 Culte dominical</strong>
+                        <span data-p-sunday="mpozo">Horaire à venir</span>
+                    </div>
+                    <div>
+                        <strong>🗓 Programme de la semaine</strong>
+                        <span data-p-schedule="mpozo">Horaires à venir</span>
+                    </div>
+                    <div>
+                        <strong>👤 Responsable</strong>
+                        <span data-p="mpozo.leader">Information à venir</span>
+                    </div>
+                    <div>
+                        <strong>📞 Téléphone</strong>
+                        <span data-p="mpozo.phone">Numéro à venir</span>
+                    </div>
+                </div>
+
+                <a href="contact.html" class="btn btn-primary">Contacter cette paroisse</a>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ================= TSASA ================= -->
+    <section class="parish-detail" id="tsasa">
+        <div class="parish-detail-container">
+
+            <div class="parish-detail-image">
+                <img src="images/tsasa.jpg" alt="Paroisse Peniel Tsasa">
+            </div>
+
+            <div class="parish-detail-content">
+                <span>PAROISSE</span>
+                <h2>Tsasa</h2>
+                <div class="gold-line"></div>
+                <p>Tsasa est une autre communauté de l'Assemblée Chrétienne Peniel, attachée à la même vision et à la même foi.</p>
+
+                <div class="parish-info">
+                    <div>
+                        <strong>📍 Adresse</strong>
+                        <span data-p="tsasa.address">Tsasa, Matadi</span>
+                    </div>
+                    <div>
+                        <strong>🕘 Culte dominical</strong>
+                        <span data-p-sunday="tsasa">Horaire à venir</span>
+                    </div>
+                    <div>
+                        <strong>🗓 Programme de la semaine</strong>
+                        <span data-p-schedule="tsasa">Horaires à venir</span>
+                    </div>
+                    <div>
+                        <strong>👤 Responsable</strong>
+                        <span data-p="tsasa.leader">Information à venir</span>
+                    </div>
+                    <div>
+                        <strong>📞 Téléphone</strong>
+                        <span data-p="tsasa.phone">Numéro à venir</span>
+                    </div>
+                </div>
+
+                <a href="contact.html" class="btn btn-primary">Contacter cette paroisse</a>
+            </div>
+
+        </div>
+    </section>
+
+    </main>
+
+    <!-- ================= FOOTER ================= -->
+    <footer class="footer">
+
+        <div class="footer-grid">
+
+            <div class="footer-about">
+                <h2>✝ Peniel</h2>
+                <p>Assemblée Chrétienne Peniel</p>
+                <p data-k="footer.tagline">Une communauté, trois paroisses, une même foi.</p>
+                <button type="button" class="install-btn" data-install hidden>📲 Installer l'application</button>
+            </div>
+
+            <div class="footer-links">
+                <h3>Navigation</h3>
+                <a href="index.html">Accueil</a>
+                <a href="apropos.html">À propos</a>
+                <a href="paroisses.html">Paroisses</a>
+                <a href="ministeres.html">Ministères</a>
+                <a href="programmes.html">Programmes</a>
+            </div>
+
+            <div class="footer-links">
+                <h3>Informations</h3>
+                <a href="predications.html">Prédications</a>
+                <a href="actualites.html">Actualités</a>
+                <a href="bulletin.html">Bulletin</a>
+                <a href="direct.html">Culte en direct</a>
+                <a href="galerie.html">Galerie</a>
+                <a href="contact.html">Contact</a>
+            </div>
+
+            <div class="footer-contact">
+                <h3>Contact</h3>
+                <p>📍 <span data-c="city">Matadi, Kongo Central</span></p>
+                <p>📞 <span data-c="phone">Informations à venir</span></p>
+                <p>✉️ <span data-c="email">Informations à venir</span></p>
+            </div>
+
+        </div>
+
+        <div class="footer-bottom">
+            <p>© 2026 Assemblée Chrétienne Peniel. Tous droits réservés.</p>
+            <p>Site web — Peniel</p>
+        </div>
+
+    </footer>
+
+    <script src="data/site.js"></script>
+    <script src="js/i18n-en.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/supabase-config.js"></script>
+    <script src="js/backend.js"></script>
+    <script src="js/core.js"></script>
+    <script src="js/live.js"></script>
+    <script src="js/script.js"></script>
+    <script src="js/pwa.js"></script>
+
+</body>
+</html>

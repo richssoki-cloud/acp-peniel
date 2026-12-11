@@ -1,0 +1,41 @@
+/* Administration ACP — mobile d'abord */
+:root{--blue:#071b35;--blue2:#0d2d52;--gold:#d4af37;--gold2:#f2d675;--light:#f6f6f4;--gray:#777}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,Helvetica,sans-serif;background:var(--light);color:#222;line-height:1.5}
+.adm-top{position:sticky;top:0;z-index:20;display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;padding:12px 4%;background:var(--blue);color:#fff}
+.adm-top strong{color:var(--gold);font-size:18px}.adm-top span{display:block;font-size:12px;color:#d9e0e8}
+.adm-top-actions{display:flex;gap:8px;flex-wrap:wrap}
+.adm-btn{display:inline-block;padding:10px 16px;border:1px solid var(--gold);border-radius:4px;background:transparent;color:var(--gold);font:bold 13px Arial;cursor:pointer}
+.adm-btn.gold{background:var(--gold);color:var(--blue)}.adm-btn.danger{border-color:#c0392b;color:#c0392b}
+.adm-foot .adm-btn.ghost{color:var(--blue);border-color:var(--blue)}
+.adm-status{display:none;padding:10px 4%;background:#fffaf0;border-bottom:2px solid var(--gold);font-size:13px;color:var(--blue)}.adm-status.show{display:block}
+.adm-tabs{display:flex;gap:6px;overflow-x:auto;padding:12px 4%;background:#fff;border-bottom:1px solid #e5e5e5;position:sticky;top:62px;z-index:15}
+.adm-tabs button{flex-shrink:0;padding:9px 14px;border:1px solid #ddd;border-radius:20px;background:#fff;font:bold 13px Arial;color:var(--blue);cursor:pointer}
+.adm-tabs button.on{background:var(--blue);color:var(--gold);border-color:var(--blue)}
+.adm-main{max-width:820px;margin:0 auto;padding:22px 4% 40px}
+.adm-main h2{color:var(--blue);margin-bottom:6px}.adm-help{color:var(--gray);font-size:13px;margin-bottom:18px}
+.card{background:#fff;border:1px solid #e5e5e5;border-left:4px solid var(--gold);border-radius:4px;padding:16px;margin-bottom:16px}
+.card-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px}
+.card-head strong{color:var(--blue)}
+.fld{margin-bottom:12px}.fld>label{display:block;font-size:12px;font-weight:bold;color:var(--blue);margin-bottom:4px}
+.fld input[type=text],.fld input[type=date],.fld input[type=time],.fld input[type=number],.fld input[type=url],.fld select,.fld textarea{width:100%;padding:10px;border:1px solid #ccc;border-radius:4px;font:14px Arial;background:#fafafa}
+.fld textarea{min-height:80px;resize:vertical}
+.fld input:focus,.fld select:focus,.fld textarea:focus{outline:2px solid var(--gold);background:#fff}
+.bi{display:grid;gap:8px}.bi small{font-size:11px;color:var(--gray);font-weight:bold}
+.chk{display:flex;gap:8px;align-items:center;font-size:14px}
+.hint{font-size:12px;color:var(--gray);margin-top:3px}
+.del{background:none;border:none;color:#c0392b;font-weight:bold;cursor:pointer;font-size:13px}
+.add{width:100%;padding:13px;border:2px dashed var(--gold);background:#fffdf5;color:var(--blue);font:bold 14px Arial;border-radius:4px;cursor:pointer}
+.adm-foot{max-width:820px;margin:0 auto;padding:0 4% 50px}
+.adm-foot details{background:#fff;border:1px solid #e5e5e5;padding:14px;border-radius:4px;margin-bottom:14px;font-size:14px}
+.adm-foot summary{font-weight:bold;color:var(--blue);cursor:pointer}.adm-foot ol{margin:10px 0 10px 20px}.adm-foot code{background:#f0f0f0;padding:1px 5px}
+.adm-foot-actions{display:flex;gap:10px;flex-wrap:wrap}
+@media(min-width:700px){.bi{grid-template-columns:1fr 1fr}.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}}
+.del.dup{color:#0d2d52}
+
+/* ACP Peniel — authentification et tableau de bord */
+[hidden]{display:none!important}
+.admin-login{min-height:100vh;display:grid;place-items:center;padding:24px;background:radial-gradient(circle at top right,#173c65,#071b35 62%)}
+.admin-login-card{width:min(100%,420px);padding:34px;background:#fff;border-radius:16px;box-shadow:0 22px 70px #0005;display:grid;gap:12px}
+.admin-login-mark{width:54px;height:54px;border-radius:16px;background:#071b35;color:var(--gold2);display:grid;place-items:center;font-size:30px}
+.admin-eyebrow{font-size:10px;letter-spacing:2px;color:#99751b;font-weight:800}.admin-login-card h1{color:var(--blue);font-size:28px}.admin-login-card p{color:#667085;font-size:13px}.admin-login-card label{font-size:12px;font-weight:700;color:var(--blue)}.admin-login-card input{padding:12px;border:1px solid #d8dee8;border-radius:8px;font:15px Arial}.admin-login-card button{margin-top:8px}.admin-login-card #loginMessage{min-height:20px;color:#a33}.admin-identity{font-size:12px;color:#d9e0e8;align-self:center}.admin-overview{max-width:1100px;margin:24px auto 0;padding:0 4%}.overview-heading{display:flex;align-items:center;justify-content:space-between;gap:12px}.overview-heading p{font-size:10px;letter-spacing:2px;color:#9a7928;font-weight:800}.overview-heading h1{font-size:25px;color:var(--blue)}.backend-status{font-size:12px;color:#a66b00;background:#fff4d8;padding:8px 12px;border-radius:30px}.backend-status.online{color:#087443;background:#e5f7ed}.overview-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:18px 0}.overview-grid article{padding:16px;background:#fff;border:1px solid #e6e9ef;border-radius:12px;display:grid;gap:5px}.overview-grid article span{font-size:12px;color:#667085}.overview-grid article strong{font-size:28px;color:var(--blue)}.overview-grid article small{font-size:11px;color:#98a2b3}.overview-note{font-size:12px;color:#667085;margin-bottom:8px}.fld input[type=file]{display:block;width:100%;margin-top:8px;font-size:12px}.fld input[readonly]{background:#f2f4f7}@media(max-width:650px){.overview-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.overview-heading{align-items:flex-start;flex-direction:column}.admin-top-actions{width:100%}.admin-identity{width:100%}}

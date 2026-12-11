@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+    <title>Administration | Assemblée Chrétienne Peniel</title>
+    <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+    <link rel="stylesheet" href="css/admin.css">
+</head>
+<body>
+
+<section id="adminLogin" class="admin-login" hidden aria-labelledby="loginTitle">
+  <form id="adminLoginForm" class="admin-login-card">
+    <div class="admin-login-mark">✝</div>
+    <p class="admin-eyebrow">ACP PENIEL · ESPACE SÉCURISÉ</p>
+    <h1 id="loginTitle">Administration</h1>
+    <p>Connecte-toi avec un compte administrateur autorisé.</p>
+    <label for="adminEmail">Adresse e-mail</label>
+    <input id="adminEmail" type="email" autocomplete="username" required>
+    <label for="adminPassword">Mot de passe</label>
+    <input id="adminPassword" type="password" autocomplete="current-password" required>
+    <button type="submit" class="adm-btn gold">Se connecter</button>
+    <p id="loginMessage" role="status" aria-live="polite"></p>
+  </form>
+</section>
+
+<div id="adminShell" hidden>
+<header class="adm-top">
+    <div>
+        <strong>✝ Administration</strong>
+        <span>Assemblée Chrétienne Peniel</span>
+    </div>
+    <div class="adm-top-actions">
+        <span id="adminIdentity" class="admin-identity"></span>
+        <button type="button" id="btnPreview" class="adm-btn ghost">👁 Aperçu</button>
+        <button type="button" id="btnDownload" class="adm-btn gold">⬇ Exporter site.js</button>
+        <button type="button" id="btnLogout" class="adm-btn ghost">Déconnexion</button>
+    </div>
+</header>
+
+<div class="adm-status" id="status" role="status"></div>
+
+<section class="admin-overview" id="adminOverview" aria-label="Vue d'ensemble">
+  <div class="overview-heading"><div><p>ESPACE DE PILOTAGE</p><h1>Tableau de bord</h1></div><span id="backendStatus" class="backend-status">Vérification…</span></div>
+  <div class="overview-grid">
+    <article><span>Événements</span><strong id="statEvents">—</strong><small>Enregistrés</small></article>
+    <article><span>Prédications</span><strong id="statSermons">—</strong><small>Publiées</small></article>
+    <article><span>Serviteurs</span><strong id="statServants">—</strong><small>Profils</small></article>
+    <article><span>Départements</span><strong id="statDepartments">—</strong><small>Organisés</small></article>
+  </div>
+  <p class="overview-note">Les modifications sont enregistrées dans la base centrale lorsque la connexion est active.</p>
+</section>
+<nav class="adm-tabs" id="tabs" aria-label="Sections"></nav>
+<main class="adm-main" id="panel"></main>
+
+<footer class="adm-foot">
+    <details>
+        <summary>Comment publier mes modifications ?</summary>
+        <ol>
+            <li>Connecte-toi avec un compte autorisé par l'administrateur principal.</li>
+            <li>Modifie les contenus : ils sont synchronisés automatiquement avec la base centrale.</li>
+            <li>Les pages publiques récupèrent les contenus publiés depuis Supabase.</li>
+            <li>Tu peux toujours exporter <code>site.js</code> comme sauvegarde manuelle.</li>
+        </ol>
+        <p>Pour les PDF du bulletin : envoie-les dans le dossier <code>bulletins/</code> de ton hébergement, puis écris <code>bulletins/nom-du-fichier.pdf</code> dans le champ « Fichier PDF ».</p>
+    </details>
+    <div class="adm-foot-actions">
+        <label class="adm-btn ghost" for="fileImport">📂 Charger un site.js existant</label>
+        <input type="file" id="fileImport" accept=".js,.json" hidden>
+        <button type="button" id="btnReset" class="adm-btn danger">↺ Annuler mes modifications</button>
+    </div>
+</footer>
+</div>
+
+<script src="data/site.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="js/supabase-config.js"></script>
+<script src="js/backend.js"></script>
+<script src="js/admin.js"></script>
+</body>
+</html>

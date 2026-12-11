@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+
+    <title>Programmes | Assemblée Chrétienne Peniel</title>
+    <meta name="description" content="Cultes, veillées, réunions et événements de l'Assemblée Chrétienne Peniel.">
+    <meta name="theme-color" content="#071b35">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="ACP Peniel">
+    <link rel="manifest" href="manifest.webmanifest">
+    <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+    <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <!-- ================= HEADER ================= -->
+    <header class="header">
+
+        <a href="index.html" class="logo" aria-label="Accueil Assemblée Chrétienne Peniel">
+            <div class="logo-icon">✝</div>
+
+            <div class="logo-text">
+                <h1>Assemblée Chrétienne</h1>
+                <span>Peniel</span>
+            </div>
+        </a>
+
+        <nav class="navbar">
+            <a href="index.html">Accueil</a>
+            <a href="apropos.html">À propos</a>
+            <a href="paroisses.html">Paroisses</a>
+            <a href="ministeres.html">Ministères</a>
+            <a href="programmes.html" class="active">Programmes</a>
+            <a href="predications.html">Prédications</a>
+            <a href="actualites.html">Actualités</a>
+            <a href="contact.html">Contact</a>
+            <a href="direct.html" class="nav-live">🔴 Direct</a>
+            <div class="lang-switch" role="group" aria-label="Langue / Language">
+                <button type="button" data-lang-btn="fr" aria-pressed="true">FR</button>
+                <button type="button" data-lang-btn="en" aria-pressed="false">EN</button>
+            </div>
+        </nav>
+
+        <button class="menu-btn" id="menuBtn">
+            ☰
+        </button>
+
+    </header>
+
+    <main>
+
+    <!-- ================= PAGE HERO ================= -->
+    <section class="page-hero">
+        <div class="page-hero-content">
+            <span>PROGRAMMES</span>
+            <h2>Rendez-vous<br><strong>de la semaine</strong></h2>
+            <p>Cultes, prières, enseignements et événements : retrouvez-nous au fil de la semaine.</p>
+        </div>
+    </section>
+
+    <!-- ================= COMPTE À REBOURS ================= -->
+    <section class="countdown-section">
+        <div data-countdown></div>
+    </section>
+
+
+    <!-- ================= FILTRE ================= -->
+    <section class="program-filter">
+        <div class="filter-container">
+            <button class="filter-btn active" data-parish="all">Toutes les paroisses</button>
+            <button class="filter-btn" data-parish="safari">Safari</button>
+            <button class="filter-btn" data-parish="mpozo">Mpozo</button>
+            <button class="filter-btn" data-parish="tsasa">Tsasa</button>
+        </div>
+        <div class="filter-container filter-row2">
+            <button class="filter-btn active" data-filter="all">Tout</button>
+            <button class="filter-btn" data-filter="culte">Cultes</button>
+            <button class="filter-btn" data-filter="priere">Prière</button>
+            <button class="filter-btn" data-filter="serviteurs">Serviteurs</button>
+            <button class="filter-btn" data-filter="jeunesse">Jeunesse</button>
+            <button class="filter-btn" data-filter="evenement">Événements</button>
+        </div>
+    </section>
+
+
+    <!-- ================= PROGRAMMES HEBDOMADAIRES ================= -->
+    <section class="weekly-programs">
+        
+        <div class="section-title ">
+            <span>CHAQUE SEMAINE</span>
+            <h2>Programmes réguliers</h2>
+            <p>Les horaires exacts sont mis à jour par l'équipe de l'assemblée.</p>
+        </div>
+
+        <div class="weekly-grid" data-render="weekly"></div>
+        <div class="calendar-actions" data-render="calendar-actions"></div>
+        <p class="no-results" id="programEmpty">Aucun programme dans cette catégorie pour le moment.</p>
+    </section>
+
+
+    <!-- ================= ÉVÉNEMENTS ================= -->
+    <section class="events-section">
+        
+        <div class="section-title light">
+            <span>TEMPS FORTS</span>
+            <h2>Événements spéciaux</h2>
+            <p>Les dates sont annoncées ici dès qu'elles sont connues.</p>
+        </div>
+
+        <div class="events-timeline" data-render="events"></div>
+    </section>
+
+
+    <!-- ================= RAPPEL ================= -->
+    <section>
+        <div class="program-reminder">
+            <div class="reminder-icon">🔔</div>
+            <div>
+                <span>RESTEZ INFORMÉ</span>
+                <h2>Ne manquez aucun rendez-vous</h2>
+                <p>Activez l'alerte sonore du prochain culte, téléchargez l'agenda ou suivez nos actualités.</p>
+            </div>
+            <a href="actualites.html" class="btn btn-primary">Voir les actualités</a>
+        </div>
+    </section>
+
+    </main>
+
+    <!-- ================= FOOTER ================= -->
+    <footer class="footer">
+
+        <div class="footer-grid">
+
+            <div class="footer-about">
+                <h2>✝ Peniel</h2>
+                <p>Assemblée Chrétienne Peniel</p>
+                <p data-k="footer.tagline">Une communauté, trois paroisses, une même foi.</p>
+                <button type="button" class="install-btn" data-install hidden>📲 Installer l'application</button>
+            </div>
+
+            <div class="footer-links">
+                <h3>Navigation</h3>
+                <a href="index.html">Accueil</a>
+                <a href="apropos.html">À propos</a>
+                <a href="paroisses.html">Paroisses</a>
+                <a href="ministeres.html">Ministères</a>
+                <a href="programmes.html">Programmes</a>
+            </div>
+
+            <div class="footer-links">
+                <h3>Informations</h3>
+                <a href="predications.html">Prédications</a>
+                <a href="actualites.html">Actualités</a>
+                <a href="bulletin.html">Bulletin</a>
+                <a href="direct.html">Culte en direct</a>
+                <a href="galerie.html">Galerie</a>
+                <a href="contact.html">Contact</a>
+            </div>
+
+            <div class="footer-contact">
+                <h3>Contact</h3>
+                <p>📍 <span data-c="city">Matadi, Kongo Central</span></p>
+                <p>📞 <span data-c="phone">Informations à venir</span></p>
+                <p>✉️ <span data-c="email">Informations à venir</span></p>
+            </div>
+
+        </div>
+
+        <div class="footer-bottom">
+            <p>© 2026 Assemblée Chrétienne Peniel. Tous droits réservés.</p>
+            <p>Site web — Peniel</p>
+        </div>
+
+    </footer>
+
+    <script src="data/site.js"></script>
+    <script src="js/i18n-en.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/supabase-config.js"></script>
+    <script src="js/backend.js"></script>
+    <script src="js/core.js"></script>
+    <script src="js/live.js"></script>
+    <script src="js/script.js"></script>
+    <script src="js/pwa.js"></script>
+
+</body>
+</html>
