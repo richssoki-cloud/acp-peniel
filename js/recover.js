@@ -1,5 +1,5 @@
 
-/* ACP PENIEL — VALIDATION ET CHANGEMENT DU MOT DE PASSE */
+/* ACP PENIEL — RÉCUPÉRATION SÉCURISÉE DU MOT DE PASSE */
 (function () {
   "use strict";
 
@@ -29,50 +29,31 @@
 
   function showRecovery() {
     if (authorized) return;
+
     authorized = true;
     form.hidden = false;
-    message.textContent = "Lien vérifié. Tu peux choisir ton nouveau mot de passe.";
+
+    message.textContent =
+      "Lien vérifié. Tu peux choisir ton nouveau mot de passe.";
   }
 
-  client.auth.onAuthStateChange((event) => {
-    if (event === "PASSWORD_RECOVERY") {
+  // Seul l'événement de récupération autorise le formulaire.
+  client.auth.onAuthStateChange((event, session) => {
+    if (event === "PASSWORD_RECOVERY" && session) {
       showRecovery();
     }
   });
 
-  async function verifySession() {
-    try {
-      const { data, error } = await client.auth.getSession();
-
-      if (error) throw error;
-
-      const isRecoveryLink =
-        new URLSearchParams(location.hash.slice(1)).get("type") === "recovery";
-
-      if (data.session && isRecoveryLink) {
-        showRecovery();
-        return;
-      }
-
-      if (!authorized) {
-        message.textContent =
-          "Lien invalide ou expiré. Retourne à la connexion et demande un nouveau lien.";
-      }
-    } catch (error) {
-      message.textContent =
-        "Impossible de vérifier le lien. Demande une nouvelle récupération.";
-    }
-  }
-
-  verifySession();
-
-  form.addEventListener("submit", async (event) => {
+  form.addEventListener("submit", async function (event) {
     event.preventDefault();
 
     if (!authorized || processing) return;
 
-    const password = document.querySelector("#newPassword").value;
-    const confirmation = document.querySelector("#confirmPassword").value;
+    const password =
+      document.querySelector("#newPassword").value;
+
+    const confirmation =
+      document.querySelector("#confirmPassword").value;
 
     if (password.length < 12) {
       message.textContent =
@@ -81,13 +62,16 @@
     }
 
     if (password !== confirmation) {
-      message.textContent = "Les deux mots de passe ne correspondent pas.";
+      message.textContent =
+        "Les deux mots de passe ne correspondent pas.";
       return;
     }
 
     processing = true;
+
     const button = form.querySelector("button");
     button.disabled = true;
+
     message.textContent = "Modification sécurisée en cours…";
 
     try {
@@ -100,20 +84,25 @@
       await client.auth.signOut();
 
       form.hidden = true;
+
       message.textContent =
         "Mot de passe modifié avec succès. Tu peux maintenant te connecter.";
 
-      setTimeout(() => {
+      setTimeout(function () {
         location.replace("admin.html");
       }, 2500);
 
     } catch (error) {
-      message.textContent =
-        "Échec de la modification. Le lien peut avoir expiré. Demande-en un nouveau.";
       console.error("ACP Password Update:", error.message);
+
+      message.textContent =
+        "Échec de la modification. Demande un nouveau lien de récupération.";
+
       button.disabled = false;
+
     } finally {
       processing = false;
     }
   });
+
 })();
