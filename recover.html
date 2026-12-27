@@ -1,0 +1,66 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Récupération sécurisée | ACP Peniel</title>
+  <link rel="stylesheet" href="css/admin.css">
+  <style>
+    .recovery-card {
+      width: min(92%, 430px);
+      margin: 60px auto;
+      padding: 28px;
+      background: white;
+      color: #222;
+      border-radius: 16px;
+      box-shadow: 0 8px 35px #0002;
+    }
+    .recovery-card input {
+      display: block;
+      width: 100%;
+      box-sizing: border-box;
+      padding: 13px;
+      margin: 9px 0 18px;
+    }
+    .recovery-card button { width: 100%; }
+    .recovery-message { margin-top: 15px; }
+  </style>
+</head>
+<body>
+
+<section class="admin-login">
+  <div class="recovery-card">
+    <div class="admin-login-mark">✝</div>
+    <p class="admin-eyebrow">ACP PENIEL · SÉCURITÉ</p>
+    <h1>Nouveau mot de passe</h1>
+    <p>Choisis un nouveau mot de passe pour ton compte administrateur.</p>
+
+    <form id="recoveryForm" hidden>
+      <label for="newPassword">Nouveau mot de passe</label>
+      <input id="newPassword" type="password"
+        minlength="12" autocomplete="new-password"
+        required>
+
+      <label for="confirmPassword">Confirmer le mot de passe</label>
+      <input id="confirmPassword" type="password"
+        minlength="12" autocomplete="new-password"
+        required>
+
+      <button class="adm-btn gold" type="submit">
+        Enregistrer le nouveau mot de passe
+      </button>
+    </form>
+
+    <p id="recoveryMessage" class="recovery-message" role="status">
+      Vérification du lien de récupération…
+    </p>
+  </div>
+</section>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="js/supabase-config.js"></script>
+<script src="js/recover.js"></script>
+</body>
+</html>
