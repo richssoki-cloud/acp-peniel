@@ -7,5 +7,5 @@
  */
 window.ACP_SUPABASE_CONFIG = {
   url: "https://lvsmwyxdaxxdklwvdybz.supabase.co",
-  anonKey: "Rsb_publishable_D1msY6YHFXg9SUOkRj52qw_4p41jdcu"
+  anonKey: "sb_publishable_D1msY6YHFXg9SUOkRj52qw_4p41jdcu"
 };
