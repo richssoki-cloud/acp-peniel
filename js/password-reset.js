@@ -1,12 +1,15 @@
 
-/* ACP PENIEL — DEMANDE SÉCURISÉE DE RÉINITIALISATION */
+/* ACP PENIEL — RÉINITIALISATION ET DIAGNOSTIC */
 (function () {
   "use strict";
 
   const client = window.ACP_SUPABASE;
   const form = document.querySelector("#adminLoginForm");
 
-  if (!client || !form) return;
+  if (!client || !form) {
+    console.error("ACP Recovery: client ou formulaire introuvable.");
+    return;
+  }
 
   const link = document.createElement("button");
   link.type = "button";
@@ -30,19 +33,26 @@
     message.textContent = "Envoi de la demande…";
 
     try {
-      const { error } = await client.auth.resetPasswordForEmail(email, {
-        redirectTo:
-          "https://richssoki-cloud.github.io/acp-peniel/recover.html"
-      });
+      const { error } =
+        await client.auth.resetPasswordForEmail(email, {
+          redirectTo:
+            "https://richssoki-cloud.github.io/acp-peniel/recover.html"
+        });
 
       if (error) throw error;
 
       message.textContent =
-        "Si cette adresse correspond à un compte, un lien de récupération sera envoyé. Vérifie aussi tes courriers indésirables.";
+        "Si cette adresse correspond à un compte, un lien sera envoyé. Vérifie Gmail et les courriers indésirables.";
+
     } catch (error) {
+      console.error("ACP Password Recovery:", error);
+
       message.textContent =
-        "Impossible d'envoyer la demande. Réessaie plus tard.";
-      console.error("ACP Password Recovery:", error.message);
+        "Erreur Supabase : " +
+        (error.message || "Erreur inconnue") +
+        (error.status ? " (HTTP " + error.status + ")" : "") +
+        (error.code ? " — Code : " + error.code : "");
+
     } finally {
       link.disabled = false;
     }
