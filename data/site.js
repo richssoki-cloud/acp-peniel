@@ -512,6 +512,12 @@ window.SITE = {
       }
     }
   ],
+  "vision": {
+    "year": "",
+    "title": { "fr": "", "en": "" },
+    "text": { "fr": "", "en": "" },
+    "reference": { "fr": "", "en": "" }
+  },
   "live": {
     "active": false,
     "auto": true,
