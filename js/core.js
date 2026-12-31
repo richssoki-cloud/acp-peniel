@@ -390,6 +390,62 @@
         }
     });
 
+    /* ---------- FORMULAIRE DE CONTACT ---------- */
+    function initContactForm() {
+        const form = document.querySelector("#contactForm");
+        if (!form || form.dataset.acpBound === "1") return;
+        form.dataset.acpBound = "1";
+        form.addEventListener("submit", (event) => {
+            event.preventDefault();
+            const messageBox = document.querySelector("#formMessage");
+            const actions = document.querySelector("#contactDeliveryActions");
+            const whatsappButton = document.querySelector("#sendContactWhatsApp");
+            const emailButton = document.querySelector("#sendContactEmail");
+            const values = Object.fromEntries(new FormData(form).entries());
+            const required = ["prenom", "nom", "email", "sujet", "message"];
+            const missing = required.some((key) => !String(values[key] || "").trim());
+            const emailValid = /^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(String(values.email || "").trim());
+            const consent = form.querySelector('input[type="checkbox"][required]');
+            if (missing || !emailValid || (consent && !consent.checked)) {
+                if (messageBox) messageBox.textContent = "Vérifiez les champs obligatoires, votre adresse e-mail et votre consentement.";
+                const invalid = form.querySelector(":invalid");
+                if (invalid) invalid.focus();
+                return;
+            }
+            const lines = [
+                "Message envoyé depuis le site ACP Peniel",
+                "Nom : " + String(values.prenom).trim() + " " + String(values.nom).trim(),
+                "E-mail : " + String(values.email).trim(),
+                "Téléphone : " + String(values.telephone || "Non renseigné").trim(),
+                "Sujet : " + String(values.sujet).trim(),
+                "",
+                String(values.message).trim()
+            ];
+            const body = lines.join("\\n");
+            const phone = String(church.whatsapp || "").replace(/\\D/g, "");
+            const email = String(church.email || "").trim();
+            const wa = phone.length >= 8 ? "https://wa.me/" + phone + "?text=" + encodeURIComponent(body) : "";
+            const mail = /^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email)
+                ? "mailto:" + email + "?subject=" + encodeURIComponent("Contact ACP Peniel — " + String(values.sujet).trim()) + "&body=" + encodeURIComponent(body)
+                : "";
+            if (whatsappButton) {
+                whatsappButton.hidden = !wa;
+                if (wa) whatsappButton.href = wa;
+                else whatsappButton.removeAttribute("href");
+            }
+            if (emailButton) {
+                emailButton.hidden = !mail;
+                if (mail) emailButton.href = mail;
+                else emailButton.removeAttribute("href");
+            }
+            if (actions) actions.hidden = !(wa || mail);
+            if (messageBox) messageBox.textContent = wa || mail
+                ? "Votre message est prêt. Choisissez le moyen de transmission ci-dessous."
+                : "Le formulaire est prêt, mais aucun WhatsApp ou e-mail valide n'est configuré dans l'administration.";
+            if (actions) actions.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        });
+    }
+
     /* ---------- RENDU DYNAMIQUE ---------- */
     const $$ = (sel) => document.querySelectorAll(sel);
 
