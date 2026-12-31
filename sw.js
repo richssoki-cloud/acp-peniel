@@ -2,7 +2,7 @@
    ACP — SERVICE WORKER (installation + mode hors ligne)
    Images : réseau d'abord, cache en secours hors connexion.
    ========================================================= */
-const VERSION = "acp-v6";
+const VERSION = "acp-v7";
 const PAGES = [
   "./", "index.html", "apropos.html", "paroisses.html", "ministeres.html", "programmes.html",
   "predications.html", "actualites.html", "galerie.html", "contact.html", "bulletin.html", "direct.html",
