@@ -591,7 +591,7 @@
             const section = box.closest('[data-managed-section="departments"]');
             if (section) section.hidden = list.length === 0;
         });
-        $('[data-render="servants"]').forEach((box) => {
+        $$('[data-render="servants"]').forEach((box) => {
             const list = (SITE.servants || []).filter((x) => x && x.name).slice().sort((a,b) => Number(a.order || 0) - Number(b.order || 0));
             box.classList.remove("servants-slideshow");
             box.innerHTML = list.map((x) => {
