@@ -5495,3 +5495,18 @@ button.listen-btn:disabled,
 @media (prefers-reduced-motion: reduce) {
     .servants-slideshow .servant-card { animation: none; }
 }
+
+
+/* Vision annuelle — section administrable de la page d'accueil */
+.annual-vision-section { padding: 64px 7%; background: #f6f6f4; }
+.annual-vision-section[hidden] { display: none !important; }
+.annual-vision-card {
+    max-width: 1080px; margin: 0 auto; padding: clamp(28px, 5vw, 54px);
+    color: #fff; text-align: center; background: linear-gradient(135deg, #071b35, #0d2d52);
+    border: 1px solid rgba(212,175,55,.55); border-bottom: 5px solid #d4af37;
+    border-radius: 12px; box-shadow: 0 18px 42px rgba(7,27,53,.16);
+}
+.annual-vision-kicker { display: inline-block; margin-bottom: 14px; color: #f2d675; font-size: 12px; font-weight: 800; letter-spacing: 2.5px; }
+.annual-vision-card h2 { margin: 0 auto 16px; color: #fff; font-size: clamp(25px, 4vw, 38px); line-height: 1.2; }
+.annual-vision-card p { max-width: 820px; margin: 0 auto; color: #e7edf5; font-size: clamp(15px, 2vw, 18px); line-height: 1.8; white-space: pre-line; }
+.annual-vision-reference { display: block; margin-top: 22px; color: #f2d675; font-size: 14px; }
