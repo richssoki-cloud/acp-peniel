@@ -4438,6 +4438,31 @@ img {
     display: block;
 }
 
+.contact-delivery-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+    margin-top: 16px;
+}
+
+.contact-delivery-actions p {
+    flex-basis: 100%;
+    margin: 0 0 4px;
+    color: var(--blue);
+    font-size: 13px;
+}
+
+.contact-delivery-actions [hidden],
+#contactDeliveryActions[hidden] {
+    display: none !important;
+}
+
+.contact-delivery-actions .btn {
+    flex: 1 1 180px;
+    text-align: center;
+}
+
 
 /* ================= PAROISSES ================= */
 
