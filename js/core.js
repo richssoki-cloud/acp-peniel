@@ -1012,6 +1012,7 @@
     }
 
     function init() {
+        initContactForm();
         refresh();
     }
 
