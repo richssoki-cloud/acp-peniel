@@ -585,7 +585,7 @@
             const slides = list.map((x, index) => {
                 const img = safeContentImage(x.photo);
                 return '<article class="managed-card department-slide' + (index === 0 ? ' is-active' : '') + '" aria-hidden="' + (index !== 0) + '">' +
-                    (img ? '<img src="' + esc(img) + '" alt="' + esc(x.name) + '" ' + (index === 0 ? 'fetchpriority="high"' : 'loading="lazy"') + '>' : '<div class="managed-card-placeholder">✝</div>') +
+                    (img ? '<img src="' + esc(img) + '" alt="' + esc(x.name) + '" loading="eager" decoding="async" referrerpolicy="no-referrer">' : '<div class="managed-card-placeholder">✝</div>') +
                     '<div><span>DÉPARTEMENT</span><h3>' + esc(x.name) + '</h3>' + (x.leader ? '<p><b>Responsable :</b> ' + esc(x.leader) + '</p>' : '') + (L(x.description) ? '<p>' + esc(L(x.description)) + '</p>' : '') + '</div></article>';
             });
             if (list.length > 1) {
