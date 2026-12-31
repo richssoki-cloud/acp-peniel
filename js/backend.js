@@ -15,12 +15,19 @@
   window.ACP_SUPABASE = client;
   window.ACP_BACKEND_STATE = { configured: true, connected: false };
 
-  client.from("site_content").select("content").eq("id", "main").maybeSingle()
+  client.from("site_content").select("content, updated_at").eq("id", "main").maybeSingle()
     .then(({ data, error }) => {
       if (error) throw error;
       if (data && data.content && typeof data.content === "object") {
         if (!window.SITE || typeof window.SITE !== "object") window.SITE = {};
-        Object.assign(window.SITE, data.content);
+        // Préserver la référence church déjà utilisée par core.js.
+        const remote = Object.assign({}, data.content);
+        if (remote.church && typeof remote.church === "object") {
+          if (!window.SITE.church || typeof window.SITE.church !== "object") window.SITE.church = {};
+          Object.assign(window.SITE.church, remote.church);
+          delete remote.church;
+        }
+        Object.assign(window.SITE, remote);
         window.ACP_BACKEND_STATE.connected = true;
         window.ACP_BACKEND_STATE.updatedAt = data.updated_at || null;
         if (window.ACP && typeof window.ACP.refresh === "function") window.ACP.refresh();
