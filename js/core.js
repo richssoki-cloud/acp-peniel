@@ -577,14 +577,54 @@
         catch (e) { return ""; }
     }
 
+    let departmentSlideshowTimer = null;
+
     function renderManagedPeople() {
-        $$('[data-render="departments"]').forEach((box) => {
+        $('[data-render="departments"]').forEach((box) => {
             const list = (SITE.departments || []).filter((x) => x && x.name);
-            box.innerHTML = list.map((x) => {
+            const slides = list.map((x, index) => {
                 const img = safeContentImage(x.photo);
-                return '<article class="managed-card">' + (img ? '<img src="' + esc(img) + '" alt="' + esc(x.name) + '" loading="lazy">' : '<div class="managed-card-placeholder">✝</div>') +
+                return '<article class="managed-card department-slide' + (index === 0 ? ' is-active' : '') + '" aria-hidden="' + (index !== 0) + '">' +
+                    (img ? '<img src="' + esc(img) + '" alt="' + esc(x.name) + '" ' + (index === 0 ? 'fetchpriority="high"' : 'loading="lazy"') + '>' : '<div class="managed-card-placeholder">✝</div>') +
                     '<div><span>DÉPARTEMENT</span><h3>' + esc(x.name) + '</h3>' + (x.leader ? '<p><b>Responsable :</b> ' + esc(x.leader) + '</p>' : '') + (L(x.description) ? '<p>' + esc(L(x.description)) + '</p>' : '') + '</div></article>';
-            }).join("");
+            });
+            if (list.length > 1) {
+                box.classList.add("department-slideshow");
+                box.innerHTML = '<div class="department-slides" aria-live="polite">' + slides.join("") + '</div>' +
+                    '<div class="department-controls"><button type="button" class="department-prev" aria-label="Photo précédente">‹</button><span class="department-counter">1 / ' + list.length + '</span><button type="button" class="department-next" aria-label="Photo suivante">›</button></div>' +
+                    '<div class="department-dots" aria-label="Choisir une photo">' + list.map((x,i) => '<button type="button" class="department-dot' + (i===0?' is-active':'') + '" data-slide="' + i + '" aria-label="Afficher ' + esc(x.name) + '" aria-pressed="' + (i===0) + '"></button>').join("") + '</div>';
+                let current = 0;
+                const show = (next) => {
+                    const items = Array.from(box.querySelectorAll(".department-slide"));
+                    const dots = Array.from(box.querySelectorAll(".department-dot"));
+                    if (!items.length) return;
+                    current = (next + items.length) % items.length;
+                    items.forEach((item,i) => { item.classList.toggle("is-active",i===current); item.setAttribute("aria-hidden",String(i!==current)); });
+                    dots.forEach((dot,i) => { dot.classList.toggle("is-active",i===current); dot.setAttribute("aria-pressed",String(i===current)); });
+                    const counter = box.querySelector(".department-counter");
+                    if (counter) counter.textContent = (current+1) + " / " + items.length;
+                };
+                box.querySelector(".department-prev").addEventListener("click",() => show(current-1));
+                box.querySelector(".department-next").addEventListener("click",() => show(current+1));
+                box.querySelectorAll(".department-dot").forEach(dot => dot.addEventListener("click",() => show(Number(dot.dataset.slide))));
+                const stop = () => { if (departmentSlideshowTimer) clearInterval(departmentSlideshowTimer); departmentSlideshowTimer = null; };
+                const start = () => {
+                    stop();
+                    if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+                        departmentSlideshowTimer = setInterval(() => {
+                            if (!document.hidden) show(current+1);
+                        }, 5000);
+                    }
+                };
+                box.addEventListener("mouseenter",stop);
+                box.addEventListener("mouseleave",start);
+                box.addEventListener("focusin",stop);
+                box.addEventListener("focusout",start);
+                start();
+            } else {
+                box.classList.remove("department-slideshow");
+                box.innerHTML = slides.join("");
+            }
             const section = box.closest('[data-managed-section="departments"]');
             if (section) section.hidden = list.length === 0;
         });
