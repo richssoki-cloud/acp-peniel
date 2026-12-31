@@ -1,8 +1,8 @@
 /* =========================================================
    ACP — SERVICE WORKER (installation + mode hors ligne)
-   Change VERSION à chaque grosse mise à jour du site.
+   Images : réseau d'abord, cache en secours hors connexion.
    ========================================================= */
-const VERSION = "acp-v3";
+const VERSION = "acp-v4";
 const PAGES = [
   "./", "index.html", "apropos.html", "paroisses.html", "ministeres.html", "programmes.html",
   "predications.html", "actualites.html", "galerie.html", "contact.html", "bulletin.html", "direct.html",
@@ -29,30 +29,50 @@ self.addEventListener("activate", (event) => {
 self.addEventListener("fetch", (event) => {
   const req = event.request;
   if (req.method !== "GET") return;
+
   const url = new URL(req.url);
-  if (url.origin !== location.origin) return;           // vidéos, YouTube, etc. : on ne touche pas
+  if (url.origin !== self.location.origin) return; // YouTube, Supabase et autres domaines : non interceptés.
 
-  const fresh = req.mode === "navigate" || /\/data\/site\.js$/.test(url.pathname) || /\.(html|js|css)$/.test(url.pathname);
+  const isImage =
+    req.destination === "image" ||
+    /\.(?:avif|gif|jpe?g|png|svg|webp)$/i.test(url.pathname);
 
-  if (fresh) {
-    // Réseau d'abord : les modifications du contenu apparaissent tout de suite.
-    event.respondWith(
-      fetch(req)
-        .then((res) => {
-          const copy = res.clone();
-          caches.open(VERSION).then((c) => c.put(req, copy));
-          return res;
-        })
-        .catch(() => caches.match(req).then((r) => r || caches.match("index.html")))
-    );
+  const isFresh =
+    req.mode === "navigate" ||
+    /\/data\/site\.js$/.test(url.pathname) ||
+    /\.(?:html|js|css)$/i.test(url.pathname);
+
+  if (isFresh || isImage) {
+    // Réseau d'abord : évite de servir une ancienne ressource mise en cache.
+    // Le cache reste disponible comme solution de secours hors connexion.
+    event.respondWith((async () => {
+      try {
+        const response = await fetch(req);
+        if (response && response.ok) {
+          const cache = await caches.open(VERSION);
+          await cache.put(req, response.clone());
+        }
+        return response;
+      } catch (error) {
+        const cached = await caches.match(req);
+        if (cached) return cached;
+        if (req.mode === "navigate") {
+          const home = await caches.match("index.html");
+          if (home) return home;
+        }
+        throw error;
+      }
+    })());
   } else {
-    // Images, icônes, polices : cache d'abord.
+    // Cache d'abord pour les autres ressources statiques.
     event.respondWith(
-      caches.match(req).then((hit) => hit || fetch(req).then((res) => {
-        const copy = res.clone();
-        caches.open(VERSION).then((c) => c.put(req, copy));
-        return res;
-      }).catch(() => hit))
+      caches.match(req).then((cached) => cached || fetch(req).then((response) => {
+        if (response && response.ok) {
+          const copy = response.clone();
+          caches.open(VERSION).then((cache) => cache.put(req, copy));
+        }
+        return response;
+      }))
     );
   }
 });
@@ -62,8 +82,8 @@ self.addEventListener("notificationclick", (event) => {
   const target = (event.notification.data && event.notification.data.url) || "direct.html";
   event.waitUntil(
     self.clients.matchAll({ type: "window", includeUncontrolled: true }).then((list) => {
-      for (const c of list) {
-        if ("focus" in c) return c.focus();
+      for (const client of list) {
+        if ("focus" in client) return client.focus();
       }
       return self.clients.openWindow(target);
     })
