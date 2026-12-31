@@ -578,7 +578,7 @@
     }
 
     function renderManagedPeople() {
-        $('[data-render="departments"]').forEach((box) => {
+        $$('[data-render="departments"]').forEach((box) => {
             const list = (SITE.departments || []).filter((x) => x && x.name);
             box.classList.remove("department-slideshow");
             box.innerHTML = list.map((x) => {
