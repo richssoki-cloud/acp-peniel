@@ -5369,10 +5369,10 @@ button.listen-btn:disabled,
 
 
 /* Diaporama des photos des départements / ministères */
-.department-slideshow{display:block;max-width:760px;position:relative}
-.department-slides{position:relative;min-height:390px}
-.department-slide{display:none;max-width:100%;animation:departmentFade .55s ease}
-.department-slide.is-active{display:block}
+.department-slideshow{display:block!important;max-width:760px;position:relative;width:100%;margin:0 auto}
+.department-slides{position:relative;min-height:390px;width:100%;overflow:hidden}
+.department-slide{display:none;width:100%;max-width:100%;margin:0;opacity:0}
+.department-slide.is-active{display:block;opacity:1;animation:departmentEnterRight .55s ease both}
 .department-slide>img,.department-slide>.managed-card-placeholder{height:clamp(230px,48vw,430px);width:100%;object-fit:cover;display:block}
 .department-slide>div:last-child{padding:18px 22px 22px}
 .department-controls{display:flex;align-items:center;justify-content:center;gap:22px;padding:14px 0 4px}
@@ -5382,6 +5382,6 @@ button.listen-btn:disabled,
 .department-dots{display:flex;justify-content:center;gap:9px;padding:5px 0 12px}
 .department-dot{width:9px;height:9px;padding:0;border:0;border-radius:50%;background:#b9c1cc;cursor:pointer}
 .department-dot.is-active{background:#b18b2b;transform:scale(1.35)}
-@keyframes departmentFade{from{opacity:.55;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
-@media(prefers-reduced-motion:reduce){.department-slide{animation:none}}
+@keyframes departmentEnterRight{from{opacity:0;transform:translateX(48px)}to{opacity:1;transform:translateX(0)}}
+@media(prefers-reduced-motion:reduce){.department-slide.is-active{animation:none}}
 @media(max-width:600px){.department-slides{min-height:330px}.department-slide>img,.department-slide>.managed-card-placeholder{height:260px}}
