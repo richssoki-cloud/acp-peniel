@@ -614,16 +614,14 @@
         });
         if (homeGalleryTimer) clearInterval(homeGalleryTimer);
         let current = 0;
-        if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-            homeGalleryTimer = setInterval(() => {
-                if (document.hidden) return;
-                items[current].classList.remove("is-active");
-                items[current].setAttribute("aria-hidden", "true");
-                current = (current + 1) % items.length;
-                items[current].classList.add("is-active");
-                items[current].setAttribute("aria-hidden", "false");
-            }, 4500);
-        }
+        homeGalleryTimer = setInterval(() => {
+            if (document.hidden) return;
+            items[current].classList.remove("is-active");
+            items[current].setAttribute("aria-hidden", "true");
+            current = (current + 1) % items.length;
+            items[current].classList.add("is-active");
+            items[current].setAttribute("aria-hidden", "false");
+        }, 4500);
     }
 
     function renderManagedGallery() {
