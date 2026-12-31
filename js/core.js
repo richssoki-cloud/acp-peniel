@@ -660,22 +660,46 @@
     /* ---------- liaison simple : data-c / data-p / data-k ---------- */
     function bindData() {
         // Coordonnées de l'église : <span data-c="phone">…</span>
-        $$("[data-c]").forEach((el) => {
-            const v = church[el.dataset.c];
-            if (v) { el.textContent = v; el.removeAttribute("data-i18n-skip-missing"); el.setAttribute("data-i18n-skip", ""); }
+        $("[data-c]").forEach((el) => {
+            const raw = church[el.dataset.c];
+            const v = raw == null ? "" : String(raw).trim();
+            // Toujours refléter la valeur centrale, y compris lorsqu'elle a été vidée.
+            el.textContent = v;
+            el.removeAttribute("data-i18n-skip-missing");
+            el.setAttribute("data-i18n-skip", "");
         });
-        // Liens : <a data-c-href="facebook">
-        $$("[data-c-href]").forEach((el) => {
+        // Liens de contact et réseaux sociaux : supprimer les anciens href si le champ est vide/invalide.
+        $("[data-c-href]").forEach((el) => {
             const k = el.dataset.cHref;
-            let v = church[k];
-            if (!v) return;
-            if (k === "whatsapp") v = "https://wa.me/" + String(v).replace(/\D/g, "");
-            else if (k === "phone") v = "tel:" + String(v).replace(/[^\d+]/g, "");
-            else if (k === "email") v = "mailto:" + v;
-            else if (["facebook", "youtube", "instagram", "tiktok"].includes(k)) v = safeLiveURL(v);
-            if (!v) { el.removeAttribute("href"); return; }
-            el.setAttribute("href", v);
-            if (/^https?:/.test(v)) { el.setAttribute("target", "_blank"); el.setAttribute("rel", "noopener"); }
+            const raw = church[k] == null ? "" : String(church[k]).trim();
+            let href = "";
+            if (k === "whatsapp") {
+                const number = raw.replace(/\D/g, "");
+                if (number.length >= 8) href = "https://wa.me/" + number;
+            } else if (k === "phone") {
+                const number = raw.replace(/[^\d+]/g, "");
+                if (number.replace(/\D/g, "").length >= 6) href = "tel:" + number;
+            } else if (k === "email") {
+                if (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(raw)) href = "mailto:" + raw;
+            } else if (["facebook", "youtube", "instagram", "tiktok"].includes(k)) {
+                href = safeLiveURL(raw);
+            }
+            if (!href) {
+                el.removeAttribute("href");
+                el.removeAttribute("target");
+                el.removeAttribute("rel");
+                el.setAttribute("aria-disabled", "true");
+                return;
+            }
+            el.setAttribute("href", href);
+            el.removeAttribute("aria-disabled");
+            if (/^https?:/.test(href)) {
+                el.setAttribute("target", "_blank");
+                el.setAttribute("rel", "noopener noreferrer");
+            } else {
+                el.removeAttribute("target");
+                el.removeAttribute("rel");
+            }
         });
         // Paroisses : <span data-p="safari.address">
         $$("[data-p]").forEach((el) => {
