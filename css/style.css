@@ -5368,20 +5368,10 @@ button.listen-btn:disabled,
 .managed-church-section{padding:64px 6%;background:#f7f8fa}.managed-church-section .section-title{text-align:center;max-width:760px;margin:0 auto 30px}.managed-cards{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:20px}.managed-card,.managed-gallery-card{background:#fff;border:1px solid #e7eaf0;border-radius:14px;overflow:hidden;box-shadow:0 8px 28px #071b350c}.managed-card>img,.managed-card-placeholder{width:100%;height:230px;object-fit:cover}.managed-card-placeholder{display:grid;place-items:center;background:#edf1f6;color:#b18b2b;font-size:48px}.managed-card>div:last-child{padding:18px}.managed-card span,.managed-gallery-card small{font-size:11px;color:#9b7929;font-weight:800;letter-spacing:1px}.managed-card h3,.managed-gallery-card h3{color:#071b35;margin:5px 0 8px}.managed-card p,.managed-gallery-card p{font-size:13px;color:#657184;line-height:1.6}.servant-card>img,.servant-card .managed-card-placeholder{height:260px}.managed-gallery-card img{width:100%;height:220px;object-fit:cover;display:block}.managed-gallery-card>div{padding:15px}.managed-gallery-card small{display:block;margin-top:8px}.managed-church-section[hidden]{display:none!important}
 
 
-/* Diaporama des photos des départements / ministères */
-.department-slideshow{display:block!important;max-width:760px;position:relative;width:100%;margin:0 auto}
-.department-slides{position:relative;min-height:390px;width:100%;overflow:hidden}
-.department-slide{display:none;width:100%;max-width:100%;margin:0;opacity:0}
-.department-slide.is-active{display:block;opacity:1;animation:departmentEnterRight .55s ease both}
-.department-slide>img,.department-slide>.managed-card-placeholder{height:clamp(230px,48vw,430px);width:100%;object-fit:cover;display:block}
-.department-slide>div:last-child{padding:18px 22px 22px}
-.department-controls{display:flex;align-items:center;justify-content:center;gap:22px;padding:14px 0 4px}
-.department-controls button{width:42px;height:42px;border:0;border-radius:50%;background:#071b35;color:#fff;font-size:27px;line-height:1;cursor:pointer}
-.department-controls button:hover,.department-controls button:focus-visible{background:#b18b2b;outline:3px solid #b18b2b44}
-.department-counter{font-size:13px;font-weight:700;color:#071b35;min-width:54px;text-align:center}
-.department-dots{display:flex;justify-content:center;gap:9px;padding:5px 0 12px}
-.department-dot{width:9px;height:9px;padding:0;border:0;border-radius:50%;background:#b9c1cc;cursor:pointer}
-.department-dot.is-active{background:#b18b2b;transform:scale(1.35)}
-@keyframes departmentEnterRight{from{opacity:0;transform:translateX(48px)}to{opacity:1;transform:translateX(0)}}
-@media(prefers-reduced-motion:reduce){.department-slide.is-active{animation:none}}
-@media(max-width:600px){.department-slides{min-height:330px}.department-slide>img,.department-slide>.managed-card-placeholder{height:260px}}
+/* Diaporama « Quelques moments » sur la page d'accueil */
+.gallery-grid.home-gallery-slideshow{display:block;position:relative;max-width:900px;margin:0 auto;min-height:clamp(230px,52vw,480px);overflow:hidden}
+.home-gallery-slideshow .gallery-item{display:none;width:100%;height:clamp(230px,52vw,480px);margin:0;overflow:hidden}
+.home-gallery-slideshow .gallery-item.is-active{display:block;animation:homeGalleryEnterRight .65s ease both}
+.home-gallery-slideshow .gallery-item img{display:block;width:100%;height:100%;object-fit:cover}
+@keyframes homeGalleryEnterRight{from{opacity:.35;transform:translateX(55px)}to{opacity:1;transform:translateX(0)}}
+@media(prefers-reduced-motion:reduce){.home-gallery-slideshow .gallery-item.is-active{animation:none}}
