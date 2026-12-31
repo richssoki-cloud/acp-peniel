@@ -4853,25 +4853,66 @@ button {
    agenda, installation, lecteur
    ========================================================= */
 
-/* ---------- Menu : le bouton ☰ apparaît plus tôt (9 liens + langue) ---------- */
+/* ---------- Menu responsive ACP : position stable sur tablette et téléphone ---------- */
 @media (max-width: 1150px) {
-    .header { min-height: 70px; }
-    .menu-btn { display: block; }
-    .navbar {
+    .header {
+        position: sticky;
+        top: 0;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        min-height: 70px;
+        padding: 0 5%;
+    }
+    .header .logo { min-width: 0; flex: 0 1 auto; }
+    .header .menu-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        flex: 0 0 44px;
+        width: 44px;
+        height: 44px;
+        margin-left: auto;
+        padding: 0;
+        position: relative;
+        z-index: 1002;
+        line-height: 1;
+    }
+    .header .navbar {
         position: absolute;
-        top: 70px;
+        top: 100%;
         left: 0;
+        right: 0;
         width: 100%;
-        background: var(--blue);
+        max-height: calc(100vh - 70px);
+        overflow-y: auto;
         display: none;
         flex-direction: column;
-        align-items: flex-start;
-        gap: 15px;
-        padding: 25px 8%;
+        align-items: stretch;
+        gap: 12px;
+        padding: 20px 7% 26px;
+        background: var(--blue);
         border-top: 1px solid rgba(212, 175, 55, 0.3);
+        box-shadow: 0 12px 20px rgba(0, 0, 0, 0.22);
+        z-index: 1001;
     }
-    .navbar.show { display: flex; }
-    .navbar a { width: 100%; padding: 8px 0; font-size: 15px; }
+    .header .navbar.show { display: flex; }
+    .header .navbar a {
+        display: block;
+        width: 100%;
+        padding: 9px 0;
+        font-size: 15px;
+    }
+    .header .navbar .lang-switch { align-self: flex-start; }
+}
+@media (max-width: 380px) {
+    .header { padding-left: 4%; padding-right: 4%; }
+    .header .logo { gap: 8px; }
+    .header .logo-icon { width: 36px; height: 36px; font-size: 18px; }
+    .header .logo-text h1 { font-size: 11px; }
+    .header .logo-text span { font-size: 17px; }
+    .header .menu-btn { flex-basis: 40px; width: 40px; }
 }
 
 /* ---------- Sélecteur de langue ---------- */
