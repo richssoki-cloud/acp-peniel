@@ -577,6 +577,8 @@
         catch (e) { return ""; }
     }
 
+    const servantsSlideshowTimers = new WeakMap();
+
     function renderManagedPeople() {
         $$('[data-render="departments"]').forEach((box) => {
             const list = (SITE.departments || []).filter((x) => x && x.name);
@@ -589,15 +591,35 @@
             const section = box.closest('[data-managed-section="departments"]');
             if (section) section.hidden = list.length === 0;
         });
-        $$('[data-render="servants"]').forEach((box) => {
-            const list = (SITE.servants || []).filter((x) => x && x.name).sort((a,b) => Number(a.order || 0) - Number(b.order || 0));
+        $('[data-render="servants"]').forEach((box) => {
+            const list = (SITE.servants || []).filter((x) => x && x.name).slice().sort((a,b) => Number(a.order || 0) - Number(b.order || 0));
+            box.classList.remove("servants-slideshow");
             box.innerHTML = list.map((x) => {
                 const img = safeContentImage(x.photo);
-                return '<article class="managed-card servant-card">' + (img ? '<img src="' + esc(img) + '" alt="Portrait de ' + esc(x.name) + '" loading="lazy">' : '<div class="managed-card-placeholder">♙</div>') +
+                return '<article class="managed-card servant-card">' + (img ? '<img src="' + esc(img) + '" alt="Portrait de ' + esc(x.name) + '" loading="eager">' : '<div class="managed-card-placeholder">♙</div>') +
                     '<div><h3>' + esc(x.name) + '</h3>' + (x.role ? '<span>' + esc(x.role) + '</span>' : '') + (x.department ? '<p>' + esc(x.department) + '</p>' : '') + (L(x.bio) ? '<p>' + esc(L(x.bio)) + '</p>' : '') + '</div></article>';
             }).join("");
             const section = box.closest('[data-managed-section="servants"]');
             if (section) section.hidden = list.length === 0;
+            if (list.length > 1) {
+                box.classList.add("servants-slideshow");
+                const slides = Array.from(box.querySelectorAll(".servant-card"));
+                slides.forEach((slide, index) => {
+                    slide.classList.toggle("is-active", index === 0);
+                    slide.setAttribute("aria-hidden", String(index !== 0));
+                });
+                if (servantsSlideshowTimers.has(box)) clearInterval(servantsSlideshowTimers.get(box));
+                let current = 0;
+                const timer = setInterval(() => {
+                    if (document.hidden) return;
+                    slides[current].classList.remove("is-active");
+                    slides[current].setAttribute("aria-hidden", "true");
+                    current = (current + 1) % slides.length;
+                    slides[current].classList.add("is-active");
+                    slides[current].setAttribute("aria-hidden", "false");
+                }, 4500);
+                servantsSlideshowTimers.set(box, timer);
+            }
         });
     }
 
