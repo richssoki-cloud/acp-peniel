@@ -55,6 +55,42 @@
   ];
 
   function uid() { return "id" + Math.random().toString(36).slice(2, 8); }
+
+  // Les anciennes versions stockaient parfois "home.hero" sous forme imbriquée.
+  // On les lit sans les supprimer, puis on écrit les nouvelles valeurs à plat.
+  function getTextValue(key) {
+    const texts = data.texts || {};
+    if (texts[key] && typeof texts[key] === "object") return texts[key];
+    return key.split(".").reduce((value, part) => value && value[part], texts) || {};
+  }
+
+  function normalizeTextData() {
+    data.texts = data.texts || {};
+    TEXTKEYS.forEach(([key]) => {
+      const current = data.texts[key];
+      const nested = key.split(".").reduce((value, part) => value && value[part], data.texts);
+      if ((!current || typeof current !== "object") && nested && typeof nested === "object") {
+        data.texts[key] = clone(nested);
+      }
+    });
+  }
+
+  async function loadTrafficStats() {
+    const ids = ["statVisitorsTotal", "statVisitorsToday", "statVisitorsNow"];
+    if (!supabaseClient || !adminUser) return;
+    const { data: stats, error } = await supabaseClient.rpc("get_site_traffic_stats");
+    if (error) {
+      ids.forEach((id) => { const el = $("#" + id); if (el) el.textContent = "—"; });
+      const note = $("#trafficNote");
+      if (note) note.textContent = "Statistiques à activer : exécute une fois supabase/analytics.sql dans Supabase.";
+      return;
+    }
+    const row = Array.isArray(stats) ? stats[0] : stats;
+    [["statVisitorsTotal", "total_visitors"], ["statVisitorsToday", "visitors_today"], ["statVisitorsNow", "active_now"]]
+      .forEach(([id, key]) => { const el = $("#" + id); if (el) el.textContent = Number(row && row[key] || 0).toLocaleString("fr-FR"); });
+    const note = $("#trafficNote");
+    if (note) note.textContent = "Visiteurs estimés par session de navigation. « En ligne » = activité durant les 5 dernières minutes.";
+  }
   function bi(v) { return v && (v.fr || v.en) || ""; }
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"]/g, (c) => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;" }[c])); }
   function save() {
@@ -129,12 +165,14 @@
       const { error: seedError } = await supabaseClient.from("site_content").upsert({ id: "main", content: data, updated_by: user.id }, { onConflict: "id" });
       if (seedError) { login.hidden = false; shell.hidden = true; message.textContent = "Initialisation impossible : " + seedError.message; return; }
     }
+    normalizeTextData();
     remoteReady = true;
     try { localStorage.setItem(KEY, JSON.stringify(data)); } catch (e) {}
     login.hidden = true; shell.hidden = false;
     $("#adminIdentity").textContent = user.email || "Administrateur";
     const status = $("#backendStatus"); status.textContent = "● Base centrale connectée"; status.classList.add("online");
     updateOverview(); render();
+    loadTrafficStats();
     } catch (error) {
       const login = $("#adminLogin"), shell = $("#adminShell"), message = $("#loginMessage");
       login.hidden = false; shell.hidden = true;
@@ -149,9 +187,13 @@
     if (!supabaseClient) { message.textContent = "Configure d'abord Supabase."; return; }
     const email = $("#adminEmail").value.trim();
     const password = $("#adminPassword").value;
-    const { error } = await supabaseClient.auth.signInWithPassword({ email, password });
-    if (error) { message.textContent = "Connexion refusée : " + error.message; return; }
-    await startAdmin();
+    try {
+      const { error } = await supabaseClient.auth.signInWithPassword({ email, password });
+      if (error) { message.textContent = "Connexion refusée : " + error.message; return; }
+      await startAdmin();
+    } catch (error) {
+      message.textContent = "Connexion impossible : " + (error && error.message ? error.message : "vérifie ta connexion.");
+    }
   });
   $("#btnLogout").addEventListener("click", async () => { remoteReady = false; adminUser = null; await supabaseClient.auth.signOut(); window.location.reload(); });
   document.addEventListener("change", (event) => {
@@ -196,7 +238,7 @@
     } else {
       data.texts = data.texts || {};
       h += TEXTKEYS.map(([k, l]) => {
-        const v = data.texts[k] || {};
+        const v = getTextValue(k);
         return '<div class="card"><div class="fld"><label>' + esc(l) + '</label><div class="bi">' +
           '<div><small>🇫🇷 Français</small><textarea data-path="texts.' + k + '" data-lang="fr">' + esc(v.fr || "") + "</textarea></div>" +
           '<div><small>🇬🇧 English</small><textarea data-path="texts.' + k + '" data-lang="en">' + esc(v.en || "") + "</textarea></div></div></div></div>";
@@ -206,6 +248,15 @@
   }
 
   function setPath(path, lang, value) {
+    if (path.indexOf("texts.") === 0) {
+      const key = path.slice(6);
+      data.texts = data.texts || {};
+      if (lang) {
+        if (!data.texts[key] || typeof data.texts[key] !== "object") data.texts[key] = {};
+        data.texts[key][lang] = value;
+      } else data.texts[key] = value;
+      return;
+    }
     const parts = path.split(".");
     let o = data;
     for (let i = 0; i < parts.length - 1; i++) { if (o[parts[i]] == null) o[parts[i]] = {}; o = o[parts[i]]; }
