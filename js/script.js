@@ -282,28 +282,81 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
 
-    /* ---------- CONTACT : FORMULAIRE ---------- */
+    /* ---------- CONTACT : ENREGISTREMENT + TRANSMISSION ---------- */
     const contactForm = document.getElementById("contactForm");
 
     if (contactForm) {
-        const message = document.getElementById("formMessage");
+        const messageBox = document.getElementById("formMessage");
+        const actions = document.getElementById("contactDeliveryActions");
+        const whatsappLink = document.getElementById("sendContactWhatsApp");
+        const emailLink = document.getElementById("sendContactEmail");
+        const submitButton = contactForm.querySelector("[type='submit']");
 
-        contactForm.addEventListener("submit", (e) => {
+        contactForm.addEventListener("submit", async (e) => {
             e.preventDefault();
-
             if (!contactForm.checkValidity()) {
                 contactForm.reportValidity();
                 return;
             }
 
-            // TODO : brancher ici un service d'envoi (Formspree, EmailJS, PHP…)
-            // Pour l'instant, le message est simplement confirmé à l'écran.
-            const name = contactForm.querySelector("[name='prenom']")?.value.trim() || "";
-            message.textContent =
-                "Merci" + (name ? " " + name : "") +
-                " ! Votre message a bien été pris en compte. Nous vous répondrons bientôt.";
-            message.classList.add("show");
-            contactForm.reset();
+            const values = Object.fromEntries(new FormData(contactForm).entries());
+            const fullName = [values.prenom, values.nom].filter(Boolean).join(" ").trim();
+            const church = (window.SITE && window.SITE.church) || {};
+            const subject = values.sujet || "Message depuis le site ACP Peniel";
+            const body = [
+                "Message envoyé depuis le site ACP Peniel",
+                "Nom : " + fullName,
+                "E-mail : " + values.email,
+                "Téléphone : " + (values.telephone || "Non renseigné"),
+                "Sujet : " + subject,
+                "",
+                values.message
+            ].join("\n");
+
+            if (!window.ACP_SUPABASE) {
+                messageBox.textContent = "Le service d'enregistrement est momentanément indisponible. Réessaie plus tard.";
+                messageBox.classList.add("show");
+                return;
+            }
+
+            if (submitButton) submitButton.disabled = true;
+            messageBox.textContent = "Enregistrement de votre message…";
+            messageBox.classList.add("show");
+            if (actions) actions.hidden = true;
+
+            try {
+                const { error } = await window.ACP_SUPABASE.from("contact_messages").insert({
+                    first_name: String(values.prenom || "").trim(),
+                    last_name: String(values.nom || "").trim(),
+                    email: String(values.email || "").trim(),
+                    phone: String(values.telephone || "").trim(),
+                    subject: String(subject).trim(),
+                    message: String(values.message || "").trim()
+                });
+                if (error) throw error;
+
+                const phone = String(church.whatsapp || "").replace(/\D/g, "");
+                const recipientEmail = String(church.email || "").trim();
+                if (whatsappLink) {
+                    whatsappLink.hidden = !phone;
+                    if (phone) whatsappLink.href = "https://wa.me/" + phone + "?text=" + encodeURIComponent(body);
+                }
+                if (emailLink) {
+                    emailLink.hidden = !recipientEmail;
+                    if (recipientEmail) emailLink.href = "mailto:" + recipientEmail + "?subject=" + encodeURIComponent("ACP Peniel — " + subject) + "&body=" + encodeURIComponent(body);
+                }
+                messageBox.textContent = "Merci " + (values.prenom || "") + " ! Votre message a été enregistré dans la base de l'ACP Peniel.";
+                if (actions) actions.hidden = !(phone || recipientEmail);
+                if (!phone && !recipientEmail) {
+                    messageBox.textContent += " Les responsables doivent encore configurer leur WhatsApp et leur e-mail dans l'administration.";
+                }
+                contactForm.reset();
+            } catch (error) {
+                console.error("ACP contact:", error);
+                messageBox.textContent = "Impossible d'enregistrer le message pour le moment. Vérifie ta connexion et réessaie.";
+            } finally {
+                if (submitButton) submitButton.disabled = false;
+            }
         });
     }
 
