@@ -669,8 +669,9 @@
     function applyTextOverrides() {
         const texts = SITE.texts || {};
         $$("[data-k]").forEach((el) => {
-            const o = texts[el.dataset.k];
-            const val = o && (o[lang] || "");
+            const key = el.dataset.k;
+            const o = texts[key] || key.split(".").reduce((value, part) => value && value[part], texts);
+            const val = o && typeof o === "object" ? (o[lang] || "") : "";
             if (val) {
                 if (el.__orig === undefined) el.__orig = el.innerHTML;
                 el.textContent = val;
