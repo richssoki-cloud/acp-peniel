@@ -660,7 +660,7 @@
     /* ---------- liaison simple : data-c / data-p / data-k ---------- */
     function bindData() {
         // Coordonnées de l'église : <span data-c="phone">…</span>
-        $("[data-c]").forEach((el) => {
+        $$("[data-c]").forEach((el) => {
             const raw = church[el.dataset.c];
             const v = raw == null ? "" : String(raw).trim();
             // Toujours refléter la valeur centrale, y compris lorsqu'elle a été vidée.
@@ -669,7 +669,7 @@
             el.setAttribute("data-i18n-skip", "");
         });
         // Liens de contact et réseaux sociaux : supprimer les anciens href si le champ est vide/invalide.
-        $("[data-c-href]").forEach((el) => {
+        $$("[data-c-href]").forEach((el) => {
             const k = el.dataset.cHref;
             const raw = church[k] == null ? "" : String(church[k]).trim();
             let href = "";
@@ -701,6 +701,22 @@
                 el.removeAttribute("rel");
             }
         });
+        // Vision annuelle : valeurs administrables depuis le tableau de bord.
+        const vision = SITE.vision || {};
+        $("[data-vision]").forEach((el) => {
+            const key = el.dataset.vision;
+            const value = vision[key];
+            const rendered = value && typeof value === "object" ? L(value) : (value == null ? "" : String(value));
+            el.textContent = rendered;
+        });
+        const visionSection = document.querySelector("[data-annual-vision]");
+        if (visionSection) {
+            const hasVision = ["year", "title", "text", "reference"].some((key) => {
+                const value = vision[key];
+                return value && (typeof value === "object" ? (value.fr || value.en) : String(value).trim());
+            });
+            visionSection.hidden = !hasVision;
+        }
         // Paroisses : <span data-p="safari.address">
         $$("[data-p]").forEach((el) => {
             const [id, field] = el.dataset.p.split(".");
