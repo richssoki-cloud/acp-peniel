@@ -5375,3 +5375,57 @@ button.listen-btn:disabled,
 .home-gallery-slideshow .gallery-item img{display:block;width:100%;height:100%;object-fit:cover}
 @keyframes homeGalleryEnterRight{from{opacity:.35;transform:translateX(55px)}to{opacity:1;transform:translateX(0)}}
 @media(prefers-reduced-motion:reduce){.home-gallery-slideshow .gallery-item.is-active{animation:none}}
+
+
+/* Diaporama des serviteurs et responsables : PC et mobile */
+.managed-cards.servants-slideshow {
+    display: block;
+    position: relative;
+    width: 100%;
+    max-width: 760px;
+    min-height: 390px;
+    margin: 0 auto;
+    overflow: hidden;
+}
+.servants-slideshow .servant-card {
+    display: none;
+    width: 100%;
+    max-width: 620px;
+    min-height: 360px;
+    margin: 0 auto;
+    grid-template-columns: minmax(0, 1fr);
+    animation: servantSlideIn .55s ease both;
+}
+.servants-slideshow .servant-card.is-active { display: grid; }
+.servants-slideshow .servant-card > img,
+.servants-slideshow .servant-card > .managed-card-placeholder {
+    display: block;
+    width: 100%;
+    height: clamp(230px, 38vw, 390px);
+    object-fit: contain;
+    object-position: center;
+    background: #edf1f6;
+}
+.servants-slideshow .servant-card > div:last-child { padding: 18px 22px 22px; }
+@keyframes servantSlideIn {
+    from { opacity: .35; transform: translateX(36px); }
+    to { opacity: 1; transform: translateX(0); }
+}
+@media (max-width: 800px) {
+    .managed-cards.servants-slideshow {
+        min-height: 340px;
+        padding: 0 10px;
+    }
+    .servants-slideshow .servant-card {
+        width: 100%;
+        min-height: 0;
+    }
+    .servants-slideshow .servant-card > img,
+    .servants-slideshow .servant-card > .managed-card-placeholder {
+        height: clamp(220px, 68vw, 340px);
+        object-fit: contain;
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    .servants-slideshow .servant-card { animation: none; }
+}
