@@ -703,7 +703,7 @@
         });
         // Vision annuelle : valeurs administrables depuis le tableau de bord.
         const vision = SITE.vision || {};
-        $("[data-vision]").forEach((el) => {
+        document.querySelectorAll("[data-vision]").forEach((el) => {
             const key = el.dataset.vision;
             const value = vision[key];
             const rendered = value && typeof value === "object" ? L(value) : (value == null ? "" : String(value));
