@@ -5565,3 +5565,15 @@ button.listen-btn:disabled,
     .ministry { padding: 28px 20px; }
     .ministry .ministry-icon { width: 58px; height: 58px; }
 }
+
+
+/* Masquer les anciens emplacements d'emojis désormais retirés */
+.card-icon:empty,
+.value-card > div:empty,
+.contact-icon:empty,
+.parish-contact-icon:empty,
+.map-icon:empty,
+.reminder-icon:empty,
+.day-icon:empty,
+.library-icon:empty,
+.bulletin-icon:empty { display: none; }
