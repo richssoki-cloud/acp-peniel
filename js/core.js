@@ -33,9 +33,9 @@
             toConfirm: "Horaire à confirmer", dateSoon: "Date à venir", soon: "Bientôt disponible",
             nextService: "PROCHAIN CULTE", inProgress: "Le culte est en cours",
             d: "jours", h: "heures", m: "minutes", s: "secondes",
-            alertOff: "🔔 Activer l'alerte sonore", alertOn: "🔕 Alerte activée — désactiver",
+            alertOff: " Activer l'alerte sonore", alertOn: " Alerte activée — désactiver",
             remind: "Prévenir", atStart: "à l'heure du culte", min10: "10 min avant", min30: "30 min avant",
-            test: "🔊 Tester le son", addCal: "📅 Ajouter à mon agenda", gcal: "Google Agenda",
+            test: " Tester le son", addCal: " Ajouter à mon agenda", gcal: "Google Agenda",
             watchLive: "🔴 Suivre le direct", joinLive: "🔴 Rejoindre le direct",
             churchTime: "heure de Matadi", yourTime: "Chez vous", lockedHint: "Touchez l'écran une fois pour activer le son de l'alerte.",
             keepOpen: "Gardez cette page ouverte pour recevoir l'alerte.", denied: "Notifications bloquées : seule l'alerte sonore fonctionnera.",
@@ -43,7 +43,7 @@
             liveBar: "🔴 Culte en direct — Regarder maintenant", close: "Fermer",
             listen: "Écouter", watch: "Regarder", share: "Partager", linkCopied: "Lien copié ✓",
             download: "Télécharger (PDF)", read: "Lire en ligne", latest: "DERNIER BULLETIN", noFile: "PDF bientôt disponible",
-            calAll: "📅 Télécharger tout l'agenda (.ics)", calOne: "📅 Agenda", rejoin: "Rejoindre ce ministère",
+            calAll: " Télécharger tout l'agenda (.ics)", calOne: " Agenda", rejoin: "Rejoindre ce ministère",
             readMore: "En savoir plus →", featured: "À LA UNE", noLive: "Aucun direct pour le moment.",
             liveWaiting: "Le direct démarrera ici dès que le culte commencera.", openLive: "Ouvrir le direct dans un nouvel onglet",
             iosTip: "Sur iPhone : touchez le bouton Partager, puis « Sur l'écran d'accueil ».",
@@ -54,9 +54,9 @@
             toConfirm: "Time to be confirmed", dateSoon: "Date coming soon", soon: "Coming soon",
             nextService: "NEXT SERVICE", inProgress: "The service is in progress",
             d: "days", h: "hours", m: "minutes", s: "seconds",
-            alertOff: "🔔 Turn on sound alert", alertOn: "🔕 Alert on — turn off",
+            alertOff: " Turn on sound alert", alertOn: " Alert on — turn off",
             remind: "Remind me", atStart: "at service time", min10: "10 min before", min30: "30 min before",
-            test: "🔊 Test the sound", addCal: "📅 Add to my calendar", gcal: "Google Calendar",
+            test: " Test the sound", addCal: " Add to my calendar", gcal: "Google Calendar",
             watchLive: "🔴 Watch live", joinLive: "🔴 Join the live stream",
             churchTime: "Matadi time", yourTime: "Your time", lockedHint: "Tap the screen once to enable the alert sound.",
             keepOpen: "Keep this page open to receive the alert.", denied: "Notifications are blocked: only the sound alert will work.",
@@ -64,7 +64,7 @@
             liveBar: "🔴 Live service — Watch now", close: "Close",
             listen: "Listen", watch: "Watch", share: "Share", linkCopied: "Link copied ✓",
             download: "Download (PDF)", read: "Read online", latest: "LATEST BULLETIN", noFile: "PDF coming soon",
-            calAll: "📅 Download the full calendar (.ics)", calOne: "📅 Calendar", rejoin: "Join this ministry",
+            calAll: " Download the full calendar (.ics)", calOne: " Calendar", rejoin: "Join this ministry",
             readMore: "Read more →", featured: "FEATURED", noLive: "No live stream right now.",
             liveWaiting: "The live stream will start here as soon as the service begins.", openLive: "Open the live stream in a new tab",
             iosTip: "On iPhone: tap the Share button, then “Add to Home Screen”.",
@@ -467,8 +467,8 @@
                 '<div class="day-icon">' + esc(dayName(s.day, "short").replace(".", "").toUpperCase()) + "</div>" +
                 '<div class="weekly-content"><span>' + esc(cat(s.category) + (parishName(s.parish) ? " · " + parishName(s.parish).toUpperCase() : "")) + "</span>" +
                 "<h3>" + esc(L(s.title)) + "</h3>" + (L(s.text) ? "<p>" + esc(L(s.text)) + "</p>" : "") +
-                '<div class="program-meta"><span>🕘 ' + esc(timeRange(s)) + "</span>" +
-                (s.place ? "<span>📍 " + esc(s.place) + "</span>" : "") + "</div>" +
+                '<div class="program-meta"><span> ' + esc(timeRange(s)) + "</span>" +
+                (s.place ? "<span> " + esc(s.place) + "</span>" : "") + "</div>" +
                 (s.time ? calButtons("svc:" + s.id, true) : "") +
                 "</div></article>"
             ).join("");
@@ -487,7 +487,7 @@
                 '<div class="event-month">' + (e.date ? esc(fmtDate(e.date, { day: "numeric", month: "short", year: "numeric" })) : esc(t("dateSoon"))) + "</div>" +
                 '<div class="special-event-content"><span>' + esc(cat(e.category || "evenement")) + "</span>" +
                 "<h3>" + esc(L(e.title)) + "</h3><p>" + esc(L(e.text)) + "</p>" +
-                "<div>" + (e.time ? "🕘 " + esc(e.time) + " &nbsp; " : "") + (e.place ? "📍 " + esc(e.place) : "") + "</div>" +
+                "<div>" + (e.time ? " " + esc(e.time) + " &nbsp; " : "") + (e.place ? " " + esc(e.place) : "") + "</div>" +
                 (e.date ? calButtons("evt:" + e.id, true) : "") +
                 "</div></article>"
             ).join("");
@@ -510,8 +510,8 @@
                     "<strong>" + esc(dayName(d.getUTCDay(), "short").replace(".", "").toUpperCase()) + "</strong>" +
                     "<span>" + pad(d.getUTCDate()) + "</span></div><div>" +
                     "<h3>" + esc(L(it.title)) + "</h3>" +
-                    "<p>🕘 " + esc(o.kind === "service" ? timeRange(it) : pad(d.getUTCHours()) + ":" + pad(d.getUTCMinutes())) + "</p>" +
-                    (placeOf(it) ? "<small>📍 " + esc(placeOf(it)) + "</small>" : "") + "</div></article>";
+                    "<p> " + esc(o.kind === "service" ? timeRange(it) : pad(d.getUTCHours()) + ":" + pad(d.getUTCMinutes())) + "</p>" +
+                    (placeOf(it) ? "<small> " + esc(placeOf(it)) + "</small>" : "") + "</div></article>";
             }).join("");
         });
     }
@@ -528,7 +528,7 @@
                 '<div class="featured-news-image"><img src="' + esc(safeMediaURL(feat.image, "images", ["jpg", "jpeg", "png", "webp"]) || "images/actu-une.jpg") + '" alt="' + esc(L(feat.title)) + '"><span>' + t("featured") + "</span></div>" +
                 '<div class="featured-news-content"><span class="news-category">' + esc(cat(feat.category)) + "</span>" +
                 "<h2>" + esc(L(feat.title)) + "</h2><p>" + esc(L(feat.text)) + "</p>" +
-                '<div class="news-meta"><span>📅 ' + esc(feat.date ? fmtDate(feat.date) : t("dateSoon")) + "</span></div></div></div>";
+                '<div class="news-meta"><span> ' + esc(feat.date ? fmtDate(feat.date) : t("dateSoon")) + "</span></div></div></div>";
         });
 
         $$('[data-render="news-grid"]').forEach((box) => {
@@ -554,11 +554,11 @@
                 '<article class="sermon-card">' +
                 '<div class="sermon-cover"><img src="' + esc(sermonImage(s)) + '" alt="' + esc(L(s.title)) + '">' +
                 '<span class="sermon-type">' + (sermonKind(s) === "video" ? t("video") : t("audio")) + "</span>" +
-                '<button type="button" class="play-sermon" aria-label="' + esc(L(s.title)) + '"' + sermonPlayAttrs(s) + ">▶</button></div>" +
+                '<button type="button" class="play-sermon" aria-label="' + esc(L(s.title)) + '"' + sermonPlayAttrs(s) + "></button></div>" +
                 '<div class="sermon-content"><span class="sermon-category">' + esc(L(s.category)) + "</span>" +
                 "<h3>" + esc(L(s.title)) + "</h3><p>" + esc(L(s.text)) + "</p>" +
-                '<div class="sermon-meta">' + (s.speaker ? "<span>🎤 " + esc(s.speaker) + "</span>" : "") +
-                "<span>📅 " + esc(s.date ? fmtDate(s.date) : t("dateSoon")) + "</span></div>" +
+                '<div class="sermon-meta">' + (s.speaker ? "<span> " + esc(s.speaker) + "</span>" : "") +
+                "<span> " + esc(s.date ? fmtDate(s.date) : t("dateSoon")) + "</span></div>" +
                 '<div class="sermon-actions"><button type="button" class="listen-btn"' + sermonPlayAttrs(s) + ">" + (s.url ? (sermonKind(s) === "video" ? t("watch") : t("listen")) : t("soon")) + "</button>" +
                 '<button type="button" class="share-btn" data-share="' + esc(s.id) + '">' + t("share") + "</button></div></div></article>"
             ).join("");
@@ -570,7 +570,7 @@
             const sec = box.closest("section");
             if (sec) sec.hidden = !rest.length;
             box.innerHTML = rest.map((s) =>
-                '<div class="library-item"><div class="library-icon">' + (sermonKind(s) === "video" ? "🎬" : "🎧") + "</div>" +
+                '<div class="library-item"><div class="library-icon">' + (sermonKind(s) === "video" ? "" : "") + "</div>" +
                 '<div class="library-info"><span>' + esc(L(s.category)) + "</span><h3>" + esc(L(s.title)) + "</h3>" +
                 "<p>" + esc(s.date ? fmtDate(s.date) : t("dateSoon")) + (s.speaker ? " — " + esc(s.speaker) : "") + "</p></div>" +
                 '<button type="button"' + sermonPlayAttrs(s) + ">" + (s.url ? t("listen") : t("soon")) + "</button></div>"
@@ -587,7 +587,7 @@
                   '<a class="btn btn-secondary bulletin-read" href="' + esc(file) + '" target="_blank" rel="noopener">' + t("read") + "</a>"
                 : '<span class="bulletin-soon">' + t("noFile") + "</span>";
             return '<article class="bulletin-card' + (big ? " bulletin-latest" : "") + '">' +
-                '<div class="bulletin-icon">📰</div><div class="bulletin-body">' +
+                '<div class="bulletin-icon"></div><div class="bulletin-body">' +
                 "<span>" + (big ? t("latest") : esc(b.date ? fmtDate(b.date) : t("dateSoon"))) + "</span>" +
                 "<h3>" + esc(L(b.title)) + "</h3>" +
                 (big ? '<small>' + esc(b.date ? fmtDate(b.date) : t("dateSoon")) + "</small>" : "") +
